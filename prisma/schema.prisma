@@ -1,0 +1,298 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  COORDINATOR
+  TEACHER
+  STUDENT
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum ClassShift {
+  MORNING
+  AFTERNOON
+}
+
+enum QuestionType {
+  OBJECTIVE
+  SUBJECTIVE
+  TRUE_FALSE
+}
+
+enum QuestionDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum GlobalQuestionStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ActivityStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+model School {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  address   String
+  inepCode  String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  users     User[]
+  classes   SchoolClass[]
+  audits    AuditEvent[]
+  globalQuestions GlobalQuestion[]
+  activities Activity[]
+}
+
+model User {
+  id                 String      @id @default(uuid()) @db.Uuid
+  schoolId           String?     @db.Uuid
+  school             School?     @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  classId            String?     @db.Uuid
+  class              SchoolClass? @relation("StudentClass", fields: [classId], references: [id], onDelete: SetNull)
+  firstName          String
+  lastName           String
+  role               Role
+  email              String?     @unique
+  accessCode         String?     @unique
+  passwordHash       String
+  status             UserStatus  @default(ACTIVE)
+  mustChangePassword Boolean     @default(true)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+  sessions           AuthSession[]
+  teachingClasses    ClassTeacher[]
+  deletedAt          DateTime?
+  audits             AuditEvent[] @relation("AuditActor")
+  globalQuestions    GlobalQuestion[] @relation("QuestionAuthor")
+  createdActivities  Activity[] @relation("ActivityTeacher")
+  activitySubmissions ActivitySubmission[] @relation("SubmissionStudent")
+  reviewedAnswers    ActivityAnswer[] @relation("AnswerReviewer")
+  avatar              Json?
+  xpEvents            XpEvent[]
+  dashboardPreference TeacherDashboardPreference?
+  dashboardGoals      TeacherDashboardGoal[]
+
+  @@index([schoolId, role])
+}
+
+model SchoolClass {
+  id           String       @id @default(uuid()) @db.Uuid
+  schoolId     String       @db.Uuid
+  school       School       @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  name         String
+  gradeYear    Int
+  academicYear Int
+  shift        ClassShift
+  status       UserStatus   @default(ACTIVE)
+  deletedAt    DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  students     User[]       @relation("StudentClass")
+  teachers     ClassTeacher[]
+  activities   Activity[]
+  xpEvents     XpEvent[]
+  dashboardGoals TeacherDashboardGoal[]
+
+  @@index([schoolId, deletedAt])
+}
+
+model ClassTeacher {
+  classId   String      @db.Uuid
+  teacherId String      @db.Uuid
+  class     SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  teacher   User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+
+  @@id([classId, teacherId])
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  schoolId  String   @db.Uuid
+  school    School   @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  actorId   String   @db.Uuid
+  actor     User     @relation("AuditActor", fields: [actorId], references: [id], onDelete: Restrict)
+  targetId  String   @db.Uuid
+  action    String
+  createdAt DateTime @default(now())
+
+  @@index([schoolId, createdAt])
+}
+
+model AuthSession {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @db.Uuid
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokenHash String    @unique
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+
+  @@index([userId, revokedAt])
+}
+
+model LoginAttempt {
+  identifierHash String   @id
+  failures       Int      @default(0)
+  windowStart    DateTime @default(now())
+}
+
+model GlobalQuestion {
+  id             String               @id @default(uuid()) @db.Uuid
+  schoolId       String               @db.Uuid
+  school         School               @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  authorId       String               @db.Uuid
+  author         User                 @relation("QuestionAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  status         GlobalQuestionStatus @default(DRAFT)
+  type           QuestionType
+  prompt         String               @db.Text
+  topic          String
+  gradeYear      Int
+  difficulty     QuestionDifficulty
+  options        Json
+  correctOption  Int?
+  correctBoolean Boolean?
+  expectedAnswer String?              @db.Text
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  deletedAt      DateTime?
+
+  @@index([status, deletedAt, createdAt])
+  @@index([authorId, deletedAt])
+  @@index([gradeYear, topic])
+}
+
+model Activity {
+  id             String               @id @default(uuid()) @db.Uuid
+  schoolId       String               @db.Uuid
+  school         School               @relation(fields: [schoolId], references: [id], onDelete: Restrict)
+  teacherId      String               @db.Uuid
+  teacher        User                 @relation("ActivityTeacher", fields: [teacherId], references: [id], onDelete: Restrict)
+  classId        String               @db.Uuid
+  class          SchoolClass          @relation(fields: [classId], references: [id], onDelete: Restrict)
+  title          String
+  description    String               @db.Text
+  topic          String?
+  game           String
+  flashConfig    Json?
+  archivedAt     DateTime?
+  opensAt        DateTime
+  closesAt       DateTime
+  status         ActivityStatus       @default(DRAFT)
+  manualOverride ActivityStatus?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  questions      ActivityQuestion[]
+  submissions    ActivitySubmission[]
+
+  @@index([teacherId, createdAt])
+  @@index([classId, status])
+  @@index([archivedAt])
+}
+
+model ActivityQuestion {
+  id             String               @id @default(uuid()) @db.Uuid
+  activityId     String               @db.Uuid
+  activity       Activity             @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  position       Int
+  sourceGlobalId String?              @db.Uuid
+  type           QuestionType
+  prompt         String               @db.Text
+  topic          String
+  gradeYear      Int
+  difficulty     QuestionDifficulty
+  options        Json
+  correctOption  Int?
+  correctBoolean Boolean?
+  expectedAnswer String?              @db.Text
+  flashData      Json?
+  answers        ActivityAnswer[]
+
+  @@unique([activityId, position])
+}
+
+model ActivitySubmission {
+  id          String           @id @default(uuid()) @db.Uuid
+  activityId  String           @db.Uuid
+  activity    Activity         @relation(fields: [activityId], references: [id], onDelete: Restrict)
+  studentId   String           @db.Uuid
+  student     User             @relation("SubmissionStudent", fields: [studentId], references: [id], onDelete: Restrict)
+  submittedAt DateTime         @default(now())
+  clientAttemptId String?      @unique @db.Uuid
+  gameResult    Json?
+  answers     ActivityAnswer[]
+
+  @@unique([activityId, studentId])
+  @@index([studentId, submittedAt])
+}
+
+model ActivityAnswer {
+  submissionId String             @db.Uuid
+  submission   ActivitySubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  questionId   String             @db.Uuid
+  question     ActivityQuestion   @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  value        String             @db.Text
+  elapsedMs    Int?
+  attempts     Int?
+  responseMode String?
+  promptFormat String?
+  isCorrect    Boolean?
+  manualGrade  Boolean?
+  feedback     String?            @db.Text
+  reviewedAt   DateTime?
+  reviewedById String?            @db.Uuid
+  reviewedBy   User?              @relation("AnswerReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@id([submissionId, questionId])
+}
+
+model XpEvent {
+  id         String   @id @default(uuid()) @db.Uuid
+  studentId  String   @db.Uuid
+  student    User     @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  classId    String   @db.Uuid
+  class      SchoolClass @relation(fields: [classId], references: [id], onDelete: Restrict)
+  activityId String?  @db.Uuid
+  sourceKey  String   @unique
+  amount     Int
+  reason     String
+  createdAt  DateTime @default(now())
+
+  @@index([studentId, createdAt])
+  @@index([classId, studentId])
+}
+
+model TeacherDashboardPreference {
+  teacherId       String   @id @db.Uuid
+  teacher         User     @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  selectedClassId String?  @db.Uuid
+  updatedAt       DateTime @updatedAt
+}
+
+model TeacherDashboardGoal {
+  teacherId           String      @db.Uuid
+  classId             String      @db.Uuid
+  teacher             User        @relation(fields: [teacherId], references: [id], onDelete: Cascade)
+  class               SchoolClass @relation(fields: [classId], references: [id], onDelete: Cascade)
+  accuracyTarget      Int         @default(75)
+  participationTarget Int         @default(80)
+  updatedAt           DateTime    @updatedAt
+
+  @@id([teacherId, classId])
+}
