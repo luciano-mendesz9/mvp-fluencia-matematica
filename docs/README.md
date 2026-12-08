@@ -1,6 +1,6 @@
 # Fluência Matemática — documentação do MVP
 
-Este diretório guarda as decisões do produto, as regras e o estado do MVP para apresentação à Secretaria Municipal de Educação. A autenticação, os cadastros da coordenação e a área do professor usam o banco; as telas do aluno consultam dados reais; os minigames jogáveis são Contra o Tempo e Tabuada Flash.
+Este diretório guarda as decisões do produto, as regras e o estado do MVP para apresentação à Secretaria Municipal de Educação. A autenticação, os cadastros da coordenação e a área do professor usam o banco; as telas do aluno consultam dados reais; os jogos implementados são Contra o Tempo, Tabuada Flash e as cinco primeiras fases de Vida Matemática.
 
 ## Leitura sugerida
 
@@ -19,6 +19,13 @@ Este diretório guarda as decisões do produto, as regras e o estado do MVP para
 13. [Autenticação e provisionamento](tecnico/autenticacao-e-provisionamento.md) — configuração, migração, comandos e limites atuais.
 14. [Contra o Tempo](produto/contra-o-tempo.md) — mecânica, pontuação, uso offline, APIs e verificação.
 15. [Tabuada Flash](produto/tabuada-flash.md) — geração, modos de resposta, diagnóstico e verificação.
+16. [Aventura do cotidiano — personagens](produto/aventura-cotidiano/personagens.md) — storysheets de Keven e Fernanda e orientação para futuras cenas e sprites.
+17. [Vida Matemática](produto/vida-matematica.md) — fases implementadas, arte, acesso temporário às fases, offline e padrão de expansão.
+18. [Biblioteca de sprites](produto/aventura-cotidiano/sprites.md) — 24 sprites de Keven e Fernanda, doze poses por personagem, e contrato para os diálogos.
+19. [Vida Matemática — fase 2](produto/aventura-cotidiano/fase-02-encomenda-padaria.md) — cenas, falas, desafios e arte implementada.
+20. [Vida Matemática — fase 3](produto/aventura-cotidiano/fase-03-horta-da-praca.md) — horta da praça, geometria, cálculos, cinco cenários e arte implementada.
+21. [Vida Matemática — fase 4](produto/aventura-cotidiano/fase-04-carrinho-sem-saldo.md) — compra online simulada, saldo insuficiente, números negativos, cálculos e arte implementada.
+22. [Vida Matemática — fase 5](produto/aventura-cotidiano/fase-05-pizza-para-tres.md) — frações e divisão de pizzas, fatias e conta entre três amigos.
 
 ## Convenções
 

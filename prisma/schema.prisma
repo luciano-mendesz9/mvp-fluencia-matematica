@@ -88,6 +88,7 @@ model User {
   xpEvents            XpEvent[]
   dashboardPreference TeacherDashboardPreference?
   dashboardGoals      TeacherDashboardGoal[]
+  vidaCompletions      VidaStageCompletion[]
 
   @@index([schoolId, role])
 }
@@ -276,6 +277,20 @@ model XpEvent {
 
   @@index([studentId, createdAt])
   @@index([classId, studentId])
+}
+
+model VidaStageCompletion {
+  studentId   String   @db.Uuid
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  stageId     String
+  character   String
+  answers     Json
+  correctCount Int
+  totalMs     Int
+  completedAt DateTime @default(now())
+
+  @@id([studentId, stageId])
+  @@index([stageId, completedAt])
 }
 
 model TeacherDashboardPreference {
