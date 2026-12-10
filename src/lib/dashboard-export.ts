@@ -11,7 +11,7 @@ const status: Record<string, string> = { consolidado: "Consolidando", em_desenv:
 const difficulty: Record<string, string> = { EASY: "Básico", MEDIUM: "Médio", HARD: "Avançado" };
 const operation: Record<string, string> = { "+": "Soma", "-": "Subtração", "*": "Multiplicação", "/": "Divisão" };
 
-function csvCell(value: string | number | null) {
+export function csvCell(value: string | number | null) {
   let content = String(value ?? "");
   if (typeof value === "string" && /^[\s]*[=+\-@\t\r]/.test(content)) content = `'${content}`;
   return `"${content.replaceAll('"', '""')}"`;

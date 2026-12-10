@@ -9,6 +9,8 @@ import { LogoutButton } from "@/components/logout-button";
 
 const navigation: { href: string; label: string; icon: IconName }[] = [
   { href: "/coordenacao", label: "Visão geral", icon: "home" },
+  { href: "/coordenacao/relatorios", label: "Relatórios", icon: "chart" },
+  { href: "/coordenacao/alertas", label: "Alertas", icon: "activities" },
   { href: "/coordenacao/usuarios", label: "Usuários", icon: "users" },
   { href: "/coordenacao/turmas", label: "Turmas", icon: "classes" },
 ];
