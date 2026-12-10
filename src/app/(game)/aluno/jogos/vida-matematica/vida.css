@@ -152,3 +152,11 @@
 .vida-pizza-plates span,.vida-pizza-bill span{display:flex;flex-direction:column;gap:5px;padding:9px 5px;border:2px dashed #dfb97f;border-radius:12px;background:#fffdf7;font-size:12px;font-weight:900}
 .vida-pizza-plates b,.vida-pizza-bill b{font-size:14px;color:#247e62}
 @media(max-width:560px){.vida-pizza-friend{height:62%!important;bottom:-14px}.vida-pizza-lia{right:20%}.vida-pizza-ravi{right:-7%}.vida-pizza-visual{padding:9px}.vida-pizza-pie{width:82px;height:82px;border-width:7px}.vida-pizza-plates span,.vida-pizza-bill span{font-size:10px}.vida-pizza-plates b,.vida-pizza-bill b{font-size:11px}}
+
+.vida-map-character{display:flex;grid-column:1/-1;align-items:center;gap:10px;margin-top:13px;padding:10px 12px;border:1px solid #e5ebdf;border-radius:13px;background:#fff}
+.vida-map-character img{flex:none;width:36px;height:48px;object-fit:contain;border-radius:7px;background:#fff4de}
+.vida-map-character span,.vida-map-character strong{display:block}
+.vida-map-character span{color:#4c6264;font-size:12px}
+.vida-map-character strong{color:#203d42;font-size:15px;margin:2px 0}
+.vida-map-character button{padding:4px 0;border:0;background:none;color:#12634e;font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1050px){.vida-map-character{margin-top:0}}

@@ -34,10 +34,9 @@ export async function POST(request: Request) {
     if (character !== "keven" && character !== "fernanda") throw new ApiError(400, "Personagem inválido.");
     const existing = await prisma.vidaStageCompletion.findUnique({ where: { studentId_stageId: { studentId: user.id, stageId: stage.id } } });
     if (existing) return Response.json({ saved: true, alreadyCompleted: true, completedAt: existing.completedAt.toISOString() }, { headers });
-    const completions = await prisma.vidaStageCompletion.findMany({ where: { studentId: user.id }, select: { stageId: true, completedAt: true, character: true } });
+    const completions = await prisma.vidaStageCompletion.findMany({ where: { studentId: user.id }, select: { stageId: true, completedAt: true } });
     const index = vidaStages.findIndex(item => item.id === stage.id);
     if (!stageAvailable(index, completions.map(item => ({ stageId: item.stageId, completedAt: item.completedAt.toISOString() })))) throw new ApiError(409, "Esta fase ainda não foi desbloqueada.");
-    if (completions.length && completions[0].character !== character) throw new ApiError(409, "Continue com o personagem escolhido na primeira fase.");
     const answers = input.answers as VidaAnswer[];
     const result = gradeVida(stage, answers);
     const saved = await prisma.$transaction(async tx => {
