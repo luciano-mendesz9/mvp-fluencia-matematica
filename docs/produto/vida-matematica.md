@@ -12,7 +12,7 @@ O mapa segue a referência visual enviada pelo idealizador em 08/12/2026: cabeç
 
 No desenvolvimento, o cache do PWA pode manter arquivos do Next.js com o mesmo endereço após uma edição. O service worker `vida-shell-v3` consulta a rede primeiro para `/_next/static/` e só usa o cache quando está offline; ao ativar, remove os caches antigos `vida-shell-v1` e `vida-shell-v2`. Após atualizar o worker, uma nova recarga da aba traz o mapa atualizado. O registro de conclusão e as partidas locais ficam no armazenamento separado e não são apagados por essa troca de cache.
 
-A abertura mostra o mapa, a seleção entre **Sousinha** e **Fernanda**, o título e a descrição do “desafio de hoje”. A história alterna diálogos e cinco desafios de interpretação: custo das maçãs, itens restantes na lista, total, troco e conferência da missão. Respostas erradas dão pista e permitem nova tentativa. O ritmo foi planejado para **cerca de 3 a 5 minutos** de leitura e interação; não há cronômetro que force espera. A conquista é **Explorador da Feira** e a primeira conclusão confirmada concede 60 XP. Repetições não somam XP.
+A abertura mostra o mapa, a seleção entre **Souzinha** e **Fernanda**, o título e a descrição do “desafio de hoje”. A história alterna diálogos e cinco desafios de interpretação: custo das maçãs, itens restantes na lista, total, troco e conferência da missão. Respostas erradas dão pista e permitem nova tentativa. O ritmo foi planejado para **cerca de 3 a 5 minutos** de leitura e interação; não há cronômetro que force espera. A conquista é **Explorador da Feira** e a primeira conclusão confirmada concede 60 XP. Repetições não somam XP.
 
 A música de fundo das cinco fases é o instrumental fornecido pelo idealizador, convertido de WebM/Opus para MP3 (`public/games/vida-matematica/trilha-instrumental.mp3`, aproximadamente 5min18s, 96 kb/s). O som vem ativado por padrão e a trilha começa no primeiro toque do aluno para abrir a missão, como exigem os navegadores. Ela toca em loop com volume de 38%, e o botão permite pausar ou retomar; se a reprodução falhar, o botão mostra “Tocar música” e uma mensagem orienta a nova tentativa. Ao concluir uma missão, a trilha para e volta ao início, toca uma única vez `public/games/vida-matematica/efeito-vitoria.mp3` (7,4 segundos, convertido do WebM/Opus fornecido) e o efeito é pausado e reiniciado após terminar. O mapa permanece em silêncio até o aluno abrir outra missão ou jogar novamente. Se o som estiver desligado, o efeito de conclusão não toca. Os efeitos de acerto, erro e avanço usam Web Audio. No acerto, o personagem comemora com confete e três notas ascendentes; no erro, reage com dúvida, a cena sacode e soam duas notas descendentes. Animações de entrada, movimento suave dos personagens, progresso e conclusão respeitam `prefers-reduced-motion`.
 
@@ -33,20 +33,20 @@ Foram geradas com a ferramenta interna de imagem, usando os storysheets como ref
 ### Prompts base usados
 
 - **Cenário:** “Feira brasileira de bairro, barracas de frutas, legumes e pães, árvores e luz da manhã; ilustração 2D com traço e sombreado dos storysheets; centro livre para personagens e interface; sem pessoas ou texto.”
-- **Sousinha/Fernanda:** “Mesmo personagem do respectivo storysheet, mesma roupa, rosto, cabelo, mochila e linguagem 2D; corpo inteiro em três quartos, sorrindo, com lista de compras; fundo transparente.”
+- **Souzinha/Fernanda:** “Mesmo personagem do respectivo storysheet, mesma roupa, rosto, cabelo, mochila e linguagem 2D; corpo inteiro em três quartos, sorrindo, com lista de compras; fundo transparente.”
 - **Dona Rosa:** “Feirante idosa simpática, pele morena, cabelo grisalho preso, blusa coral e avental azul, cesta de maçãs; mesmo estilo 2D dos storysheets; fundo transparente.”
 - **Objetos:** “Cesta com quatro maçãs, cacho de bananas, pão e dinheiro em quadrantes separados; mesmo estilo 2D, fundo transparente.” Somente os três primeiros objetos foram aproveitados.
 
 ### Guia de regeneração da fase 2
 
-- **Cenários:** padaria brasileira de bairro pela manhã; fachada, bancada com forno e caixa em arquivos separados. Clube de leitura escolar em outro arquivo. Ilustração 2D com contornos arredondados, sombras suaves e cores quentes compatíveis com Sousinha e Fernanda; composição horizontal com área central livre para sprites. Sem letras, números, notas ou pessoas incorporadas ao fundo.
+- **Cenários:** padaria brasileira de bairro pela manhã; fachada, bancada com forno e caixa em arquivos separados. Clube de leitura escolar em outro arquivo. Ilustração 2D com contornos arredondados, sombras suaves e cores quentes compatíveis com Souzinha e Fernanda; composição horizontal com área central livre para sprites. Sem letras, números, notas ou pessoas incorporadas ao fundo.
 - **Dona Bia:** padeira adulta acolhedora, cabelo castanho preso, avental azul sobre roupa coral; gerar as poses `falando` e `feliz` com rosto, roupa, proporção e iluminação idênticos, corpo inteiro e fundo transparente.
 - **Professora Joana:** professora adulta do clube, cabelo escuro cacheado preso, cardigan lilás, blusa clara e saia azul; gerar `falando` e `feliz` no mesmo padrão de duas poses, corpo inteiro e fundo transparente.
 - **Objetos:** um pão de queijo e uma caixa de entrega fechada em imagens separadas com fundo transparente. As quantidades e valores são renderizados pelo jogo para que a conta não dependa da imagem.
 
 Os grupos de pães no forno e nas mesas são compostos pela interface com `pao-queijo.webp`; a terceira forma exibe um espaço pendente antes do acerto e seis pães depois. No clube, as três mesas só recebem seis pães cada após a resposta correta.
 
-Para novas fases, gerar **uma pose correspondente para Sousinha e Fernanda** sempre que a ação do protagonista mudar. Manter os dois na mesma escala, com contorno, luz e paleta coerentes. Separar cenário, personagens e objetos; evitar texto embutido nas imagens. Revisar fidelidade visual, mãos, roupa, transparência e leitura em tela pequena antes de usar.
+Para novas fases, gerar **uma pose correspondente para Souzinha e Fernanda** sempre que a ação do protagonista mudar. Manter os dois na mesma escala, com contorno, luz e paleta coerentes. Separar cenário, personagens e objetos; evitar texto embutido nas imagens. Revisar fidelidade visual, mãos, roupa, transparência e leitura em tela pequena antes de usar.
 
 ## Regras de progressão e dados
 
@@ -68,7 +68,7 @@ O aplicativo já tem manifesto PWA. O service worker `public/sw-vida-matematica.
 
 1. Criar roteiro com título, descrição do desafio do dia, diálogos, 4 a 6 decisões interpretativas, pistas e explicações.
 2. Adicionar a fase ao fim de `vidaStages` com IDs novos e estáveis. Conferir os cálculos e a ordem das respostas.
-3. Gerar cenário, personagens secundários e poses equivalentes de Sousinha e Fernanda. Otimizar imagens para WebP e listar os arquivos nesta documentação.
+3. Gerar cenário, personagens secundários e poses equivalentes de Souzinha e Fernanda. Otimizar imagens para WebP e listar os arquivos nesta documentação.
 4. Ligar as novas cenas ao mapa e ao motor de jogo; conferir acesso às fases publicadas, replay, offline, sincronização e XP.
 5. Testar em largura de celular, tablet e desktop, inclusive com som desligado e movimento reduzido.
 

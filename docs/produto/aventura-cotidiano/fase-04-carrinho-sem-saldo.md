@@ -2,7 +2,7 @@
 
 ## Proposta e ritmo
 
-Missão de interpretação de problema cotidiano para o 5º ano, com duração estimada de **3 a 5 minutos**, conforme o ritmo de leitura e as tentativas. Sousinha ou Fernanda ajuda a Professora Joana a comprar lápis para quatro equipes. A loja e o aplicativo de saldo são **simulações narrativas**: não há conta bancária, compra real ou lançamento de saldo. A professora decide e autoriza o crédito. A subtração com resultado negativo representa somente quanto faltaria se o pagamento fosse tentado; o app bloqueia a compra antes disso.
+Missão de interpretação de problema cotidiano para o 5º ano, com duração estimada de **3 a 5 minutos**, conforme o ritmo de leitura e as tentativas. Souzinha ou Fernanda ajuda a Professora Joana a comprar lápis para quatro equipes. A loja e o aplicativo de saldo são **simulações narrativas**: não há conta bancária, compra real ou lançamento de saldo. A professora decide e autoriza o crédito. A subtração com resultado negativo representa somente quanto faltaria se o pagamento fosse tentado; o app bloqueia a compra antes disso.
 
 O desafio de hoje é anunciado com título e descrição antes da partida. A conquista é **Guardião do Orçamento**; a primeira conclusão confirmada rende 60 XP. Para a apresentação, esta e as outras fases estão abertas no mapa sem espera diária.
 
@@ -33,7 +33,7 @@ Manter esses IDs quando a fase for publicada: eles relacionam as respostas e con
 
 ## Arte gerada e direção visual
 
-Os cinco cenários, os dois objetos e as duas poses novas foram gerados em ilustração **2D sem pixel art**, com contorno arredondado, cores quentes e sombra suave, seguindo os [storysheets de Sousinha e Fernanda](personagens.md). Os cenários são horizontais e deixam espaço para os sprites sobrepostos; telas e placas não contêm letras ou valores. Imagens finais WebP em `public/games/vida-matematica/`:
+Os cinco cenários, os dois objetos e as duas poses novas foram gerados em ilustração **2D sem pixel art**, com contorno arredondado, cores quentes e sombra suave, seguindo os [storysheets de Souzinha e Fernanda](personagens.md). Os cenários são horizontais e deixam espaço para os sprites sobrepostos; telas e placas não contêm letras ou valores. Imagens finais WebP em `public/games/vida-matematica/`:
 
 | Arquivos | Uso |
 | --- | --- |

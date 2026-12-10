@@ -1,8 +1,8 @@
-# Biblioteca de sprites — Sousinha e Fernanda
+# Biblioteca de sprites — Souzinha e Fernanda
 
-A biblioteca inicial contém **24 sprites reutilizáveis**, doze de Sousinha e doze de Fernanda. Todos foram gerados com a ferramenta interna de imagem, usando os [storysheets oficiais](personagens.md) como referência de identidade. Os arquivos finais, com fundo transparente, estão em `public/games/vida-matematica/sprites/` no formato WebP (as dez poses iniciais em 700 × 1050 px; as poses `celular` e `pizza` preservam a proporção em 1024 × 1536 px). A prancha de referência não é usada diretamente na partida.
+A biblioteca inicial contém **24 sprites reutilizáveis**, doze de Souzinha e doze de Fernanda. Todos foram gerados com a ferramenta interna de imagem, usando os [storysheets oficiais](personagens.md) como referência de identidade. Os arquivos finais, com fundo transparente, estão em `public/games/vida-matematica/sprites/` no formato WebP (as dez poses iniciais em 700 × 1050 px; as poses `celular` e `pizza` preservam a proporção em 1024 × 1536 px). A prancha de referência não é usada diretamente na partida.
 
-| Pose | Sousinha | Fernanda | Uso sugerido |
+| Pose | Souzinha | Fernanda | Uso sugerido |
 | --- | --- | --- | --- |
 | `neutro` | [arquivo](../../../public/games/vida-matematica/sprites/keven-neutro.webp) | [arquivo](../../../public/games/vida-matematica/sprites/fernanda-neutro.webp) | Escuta e pausa narrativa |
 | `feliz` | [arquivo](../../../public/games/vida-matematica/sprites/keven-feliz.webp) | [arquivo](../../../public/games/vida-matematica/sprites/fernanda-feliz.webp) | Encontro amistoso, etapa concluída |

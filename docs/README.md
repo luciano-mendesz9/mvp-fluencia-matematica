@@ -19,9 +19,9 @@ Este diretório guarda as decisões do produto, as regras e o estado do MVP para
 13. [Autenticação e provisionamento](tecnico/autenticacao-e-provisionamento.md) — configuração, migração, comandos e limites atuais.
 14. [Contra o Tempo](produto/contra-o-tempo.md) — mecânica, pontuação, uso offline, APIs e verificação.
 15. [Tabuada Flash](produto/tabuada-flash.md) — geração, modos de resposta, diagnóstico e verificação.
-16. [Aventura do cotidiano — personagens](produto/aventura-cotidiano/personagens.md) — storysheets de Sousinha e Fernanda e orientação para futuras cenas e sprites.
+16. [Aventura do cotidiano — personagens](produto/aventura-cotidiano/personagens.md) — storysheets de Souzinha e Fernanda e orientação para futuras cenas e sprites.
 17. [Vida Matemática](produto/vida-matematica.md) — fases implementadas, arte, acesso temporário às fases, offline e padrão de expansão.
-18. [Biblioteca de sprites](produto/aventura-cotidiano/sprites.md) — 24 sprites de Sousinha e Fernanda, doze poses por personagem, e contrato para os diálogos.
+18. [Biblioteca de sprites](produto/aventura-cotidiano/sprites.md) — 24 sprites de Souzinha e Fernanda, doze poses por personagem, e contrato para os diálogos.
 19. [Vida Matemática — fase 2](produto/aventura-cotidiano/fase-02-encomenda-padaria.md) — cenas, falas, desafios e arte implementada.
 20. [Vida Matemática — fase 3](produto/aventura-cotidiano/fase-03-horta-da-praca.md) — horta da praça, geometria, cálculos, cinco cenários e arte implementada.
 21. [Vida Matemática — fase 4](produto/aventura-cotidiano/fase-04-carrinho-sem-saldo.md) — compra online simulada, saldo insuficiente, números negativos, cálculos e arte implementada.
