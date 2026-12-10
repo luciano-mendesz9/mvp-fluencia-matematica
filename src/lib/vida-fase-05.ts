@@ -4,7 +4,7 @@ import type { VidaStage } from "@/lib/vida-matematica";
 export const vidaPhase5: VidaStage = {
   id: "pizzaria-05",
   title: "Pizza para três",
-  description: "Keven ou Fernanda vai à pizzaria com Lia e Ravi. Entenda as frações das fatias, reparta duas pizzas igualmente e divida a conta entre os três amigos.",
+  description: "Sousinha ou Fernanda vai à pizzaria com Lia e Ravi. Entenda as frações das fatias, reparta duas pizzas igualmente e divida a conta entre os três amigos.",
   location: "Pizzaria do bairro",
   badge: "Mestre das Fatias",
   xp: 60,

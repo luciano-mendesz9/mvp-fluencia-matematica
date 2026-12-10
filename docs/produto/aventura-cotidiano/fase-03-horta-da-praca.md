@@ -7,7 +7,7 @@
 - **Título na tela:** A horta da praça
 - **Descrição do desafio de hoje:** “A praça vai ganhar uma pequena horta. Leia o desenho do canteiro, descubra suas medidas, compre a corda certa e organize as mudas e bandeirinhas.”
 - **Duração projetada:** 4 a 5 minutos de leitura e interação, sem espera artificial. São cinco cenários e seis problemas.
-- **Protagonista:** Keven ou Fernanda, conforme a escolha já salva. `{personagem}` insere o nome nas falas.
+- **Protagonista:** Sousinha ou Fernanda, conforme a escolha já salva. `{personagem}` insere o nome nas falas.
 - **Conquista:** Guardião da Horta. **XP:** 60 na primeira conclusão confirmada, seguindo as fases anteriores.
 - **Objetivos:** reconhecer retângulo e triângulo; diferenciar contorno de espaço interno; calcular perímetro por soma, área por quadradinhos, quantidade de rolos, preço e grupos iguais.
 
@@ -119,7 +119,7 @@ O aluno avança pelos diálogos. Em cada problema, uma resposta errada mantém a
 | `dona-lina-falando.webp`, `dona-lina-feliz.webp` | Atendente da loja; duas poses consistentes, corpo inteiro, transparência. |
 | `corda-rolo.webp`, `muda.webp`, `bandeirinha.webp` | Objetos isolados para compor as quantidades na interface. |
 
-As treze imagens acima foram geradas com a ferramenta de imagem, usando os storysheets e peças existentes como referências, convertidas para WebP e salvas em `public/games/vida-matematica/`. Para preservar continuidade, a imagem final da praça foi editada a partir da imagem da praça vazia; as outras cenas foram geradas separadamente. Os cinco sprites novos têm fundo transparente. Keven e Fernanda usam as dez poses equivalentes da biblioteca atual; a Professora Joana é reutilizada da fase 2. Texto, medidas, preços, malha e distribuição são componentes da interface, não partes fixas dos cenários. As cinco transições narrativas usam o sistema existente; o som da vitória e a trilha são os arquivos atuais.
+As treze imagens acima foram geradas com a ferramenta de imagem, usando os storysheets e peças existentes como referências, convertidas para WebP e salvas em `public/games/vida-matematica/`. Para preservar continuidade, a imagem final da praça foi editada a partir da imagem da praça vazia; as outras cenas foram geradas separadamente. Os cinco sprites novos têm fundo transparente. Sousinha e Fernanda usam as dez poses equivalentes da biblioteca atual; a Professora Joana é reutilizada da fase 2. Texto, medidas, preços, malha e distribuição são componentes da interface, não partes fixas dos cenários. As cinco transições narrativas usam o sistema existente; o som da vitória e a trilha são os arquivos atuais.
 
 **Diretriz de regeneração:** ilustração 2D não pixelada, contorno escuro arredondado, sombras suaves e cores alegres dos storysheets. Seu Mauro mantém cabelo e barba grisalhos, camisa verde, colete bege e calça azul nas três poses. Dona Lina mantém cabelo escuro cacheado preso, camisa amarela e avental verde-azulado nas duas poses. Todos os objetos são isolados com transparência. A praça pronta deve manter prédios, árvores, banco, caminho e canteiro da praça vazia, acrescentando corda, seis bandeirinhas e luz de fim de tarde. Evitar texto ou números gerados nas imagens.
 

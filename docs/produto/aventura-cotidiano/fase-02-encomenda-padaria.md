@@ -7,7 +7,7 @@
 - **Título:** A encomenda da padaria
 - **Descrição na tela “Desafio de hoje”:** “Dona Bia precisa preparar pães de queijo para o clube de leitura. Leia a encomenda, confira o forno, ajude no pagamento e entregue a quantidade certa para cada mesa.”
 - **Local:** padaria do bairro → clube de leitura da escola.
-- **Protagonista:** Keven ou Fernanda, escolhido ao iniciar a primeira fase que o aluno jogar. Todas as falas usam `{personagem}` para inserir o nome, sem alterar a dificuldade.
+- **Protagonista:** Sousinha ou Fernanda, escolhido ao iniciar a primeira fase que o aluno jogar. Todas as falas usam `{personagem}` para inserir o nome, sem alterar a dificuldade.
 - **Objetivos de aprendizagem:** extrair dados de uma encomenda, multiplicar grupos iguais, interpretar uma quantidade incompleta, calcular preço e troco, dividir igualmente e conferir o resultado.
 - **Duração projetada:** 3min20s–4min50s para leitura e interação normais; não há espera artificial nem punição por demorar mais.
 - **Conquista:** “Ajudante da Padaria”; **XP:** 60, uma única vez após confirmação do servidor.
@@ -114,7 +114,7 @@ Usar os [20 sprites da biblioteca](sprites.md). Em cada momento em que a pose do
 | `professora-joana-falando.webp`, `professora-joana-feliz.webp` | Professora do clube, visual consistente nas duas poses; fundo transparente. |
 | `pao-queijo.webp`, `caixa-entrega.webp` | Objetos isolados usados nas perguntas; quantidades e valores são cartões de texto da interface. |
 
-**Texto e valores monetários são componentes da interface.** Gerar as imagens sem números embutidos, para evitar valores incorretos e permitir leitura acessível. Usar os storysheets e os sprites da primeira fase como referências para linha, cor, luz e proporção. Não é necessário gerar novos sprites de Keven e Fernanda para esta fase: as dez poses reutilizáveis de cada um cobrem o roteiro. Se uma ação exclusiva for desejada, gerar **as duas versões correspondentes**.
+**Texto e valores monetários são componentes da interface.** Gerar as imagens sem números embutidos, para evitar valores incorretos e permitir leitura acessível. Usar os storysheets e os sprites da primeira fase como referências para linha, cor, luz e proporção. Não é necessário gerar novos sprites de Sousinha e Fernanda para esta fase: as dez poses reutilizáveis de cada um cobrem o roteiro. Se uma ação exclusiva for desejada, gerar **as duas versões correspondentes**.
 
 **Som e transição:** a música instrumental fornecida pelo idealizador toca em loop nas fases 1 e 2, com volume reduzido e botão para ligar/desligar. Os efeitos de acerto e erro continuam distintos. Uma vinheta em tela cheia anuncia o título e subtítulo do próximo cenário; com movimento reduzido, a troca é breve e sem animação. Sons ambientes exclusivos de cada local ainda não foram produzidos.
 
