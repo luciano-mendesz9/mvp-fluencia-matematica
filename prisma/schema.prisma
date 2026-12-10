@@ -89,6 +89,7 @@ model User {
   dashboardPreference TeacherDashboardPreference?
   dashboardGoals      TeacherDashboardGoal[]
   vidaCompletions      VidaStageCompletion[]
+  rouletteMatches    RouletteMatch[]
 
   @@index([schoolId, role])
 }
@@ -110,6 +111,7 @@ model SchoolClass {
   activities   Activity[]
   xpEvents     XpEvent[]
   dashboardGoals TeacherDashboardGoal[]
+  rouletteMatches RouletteMatch[]
 
   @@index([schoolId, deletedAt])
 }
@@ -310,4 +312,46 @@ model TeacherDashboardGoal {
   updatedAt           DateTime    @updatedAt
 
   @@id([teacherId, classId])
+}
+
+enum RouletteOperation {
+  ADD
+  SUBTRACT
+  MULTIPLY
+  DIVIDE
+}
+
+enum RouletteOutcome {
+  CORRECT
+  INCORRECT
+  TIMEOUT
+}
+
+model RouletteMatch {
+  id          String          @id @db.Uuid
+  studentId   String          @db.Uuid
+  student     User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  classId     String?         @db.Uuid
+  class       SchoolClass?    @relation(fields: [classId], references: [id], onDelete: SetNull)
+  createdAt   DateTime        @default(now())
+  completedAt DateTime?
+  rounds      RouletteRound[]
+
+  @@index([studentId, createdAt])
+  @@index([classId, completedAt])
+}
+
+model RouletteRound {
+  matchId      String            @db.Uuid
+  match        RouletteMatch     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  position     Int
+  operation    RouletteOperation
+  leftOperand  Int
+  rightOperand Int
+  startedAt    DateTime?
+  outcome      RouletteOutcome?
+  answer       Int?
+  elapsedMs    Int?
+
+  @@id([matchId, position])
 }
